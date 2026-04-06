@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ravewan Klangkhong — Online Marketing Specialist</title>
+<meta name="description" content="Online Marketing Specialist with 10+ years of experience in SEO, Google Ads, Facebook Advertising, CDP and Website Management." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy:      #0f1f3d;
+    --navy-mid:  #1a3260;
+    --blue:      #1a5ea8;
+    --blue-lt:   #e8f0fb;
+    --accent:    #c9a96e;
+    --accent-lt: rgba(201,169,110,0.15);
+    --white:     #ffffff;
+    --off:       #f7f5f2;
+    --text:      #1a1a1a;
+    --mid:       #4a4a5a;
+    --soft:      #8a8a9a;
+    --border:    rgba(15,31,61,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off); color: var(--text); font-size: 15px; line-height: 1.7; }
+  a { text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,245,242,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4rem; height: 64px;
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--navy); letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--mid); transition: color .2s; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { font-size: 13px; font-weight: 500; background: var(--navy); color: var(--white); padding: 8px 22px; border-radius: 24px; transition: all .2s; }
+  .nav-cta:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,31,61,.2); }
+  .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .ham span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all .3s; }
+  .mobile-menu { display: none; position: fixed; inset: 64px 0 0 0; background: var(--off); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 18px; color: var(--mid); }
+  .mobile-menu .nav-cta { font-size: 15px; margin-top: .5rem; }
+
+  /* HERO */
+  .hero { max-width: 1100px; margin: 0 auto; padding: 5rem 4rem 4rem; display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); background: var(--blue-lt); padding: 5px 14px; border-radius: 20px; margin-bottom: 1.25rem; }
+  .eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--blue); flex-shrink:0; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: 50px; font-weight: 600; line-height: 1.1; letter-spacing: -1.5px; color: var(--navy); margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; font-weight: 300; color: var(--blue); }
+  .hero p { font-size: 16px; color: var(--mid); line-height: 1.8; font-weight: 300; max-width: 480px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-p { background: var(--navy); color: var(--white); padding: 11px 26px; border-radius: 28px; font-size: 14px; font-weight: 500; border: 2px solid var(--navy); transition: all .2s; }
+  .btn-p:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(15,31,61,.2); }
+  .btn-o { background: transparent; color: var(--navy); padding: 11px 26px; border-radius: 28px; font-size: 14px; font-weight: 500; border: 2px solid var(--navy); transition: all .2s; }
+  .btn-o:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+
+  /* HERO CARD */
+  .hcard { background: var(--navy); border-radius: 24px; padding: 2rem; color: var(--white); position: relative; overflow: hidden; }
+  .hcard::before { content:''; position:absolute; top:-50px; right:-50px; width:200px; height:200px; border-radius:50%; background:rgba(201,169,110,.1); }
+  .hcard::after  { content:''; position:absolute; bottom:-30px; left:-30px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .hc-badge { display:inline-block; font-size:11px; font-weight:500; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); background:var(--accent-lt); padding:4px 12px; border-radius:12px; margin-bottom:1.5rem; }
+  .hc-av { width:56px; height:56px; border-radius:50%; background:rgba(201,169,110,.2); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--accent); margin-bottom:1rem; }
+  .hc-name { font-size:18px; font-weight:500; margin-bottom:4px; }
+  .hc-role { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:1.5rem; }
+  .hc-div { height:1px; background:rgba(255,255,255,.1); margin-bottom:1.5rem; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px; }
+  .stat-n { font-family:'Fraunces',serif; font-size:24px; font-weight:600; color:var(--white); line-height:1; margin-bottom:3px; }
+  .stat-n span { color:var(--accent); }
+  .stat-l { font-size:11px; color:rgba(255,255,255,.45); line-height:1.4; }
+
+  /* SKILLS */
+  .skills-bar { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--white); padding:1.25rem 4rem; }
+  .skills-in { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .sk-lbl { font-size:11px; font-weight:500; letter-spacing:1px; text-transform:uppercase; color:var(--soft); margin-right:4px; flex-shrink:0; }
+  .pill { font-size:12px; color:var(--mid); background:var(--off); padding:5px 13px; border-radius:20px; border:1px solid var(--border); transition:all .2s; cursor:default; }
+  .pill:hover { background:var(--blue-lt); color:var(--blue); border-color:#b8cff0; }
+
+  /* SECTIONS */
+  .sec { max-width:1100px; margin:0 auto; padding:4.5rem 4rem; }
+  .sec-eye { font-size:11px; font-weight:500; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; }
+  .sec-title { font-family:'Fraunces',serif; font-size:34px; font-weight:600; color:var(--navy); letter-spacing:-.8px; line-height:1.2; margin-bottom:2.5rem; }
+  .sec-title em { font-style:italic; font-weight:300; }
+
+  /* SERVICES */
+  .srv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .srv { background:var(--white); border-radius:20px; padding:1.75rem; border:1px solid var(--border); transition:all .25s; }
+  .srv:hover { border-color:rgba(26,94,168,.25); transform:translateY(-4px); box-shadow:0 18px 44px rgba(15,31,61,.08); }
+  .srv-ico { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:1.25rem; }
+  .srv h3 { font-size:15px; font-weight:500; color:var(--navy); margin-bottom:.5rem; }
+  .srv p { font-size:13px; color:var(--mid); line-height:1.65; }
+  .srv-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:1rem; }
+  .tag { font-size:11px; color:var(--blue); background:var(--blue-lt); padding:3px 10px; border-radius:10px; }
+
+  /* EXPERIENCE */
+  .exp-bg { background:var(--navy); padding:4.5rem 0; }
+  .exp-in { max-width:1100px; margin:0 auto; padding:0 4rem; }
+  .exp-bg .sec-title { color:var(--white); }
+  .exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:2.5rem; }
+  .exp-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:1.75rem; transition:all .2s; }
+  .exp-card:hover { background:rgba(255,255,255,.09); border-color:rgba(201,169,110,.3); }
+  .exp-per { font-size:11px; font-weight:500; letter-spacing:.8px; color:var(--accent); text-transform:uppercase; margin-bottom:.75rem; }
+  .exp-ttl { font-size:16px; font-weight:500; color:var(--white); margin-bottom:4px; }
+  .exp-co  { font-size:13px; color:rgba(255,255,255,.45); margin-bottom:1rem; }
+  .exp-ul  { list-style:none; }
+  .exp-ul li { font-size:13px; color:rgba(255,255,255,.7); padding:4px 0 4px 18px; position:relative; line-height:1.55; }
+  .exp-ul li::before { content:'→'; position:absolute; left:0; color:var(--accent); font-size:11px; top:6px; }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .cert { background:var(--white); border-radius:16px; padding:1.5rem; border:1px solid var(--border); text-align:center; transition:all .2s; }
+  .cert:hover { border-color:rgba(26,94,168,.25); transform:translateY(-3px); box-shadow:0 12px 28px rgba(15,31,61,.07); }
+  .cert-ico { width:48px; height:48px; margin:0 auto 1rem; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .cert-name { font-size:13px; font-weight:500; color:var(--navy); margin-bottom:4px; line-height:1.3; }
+  .cert-iss  { font-size:11px; color:var(--soft); }
+
+  /* TOOLS */
+  .tools-bg { background:var(--white); padding:4.5rem 0; border-top:1px solid var(--border); }
+  .tools-in { max-width:1100px; margin:0 auto; padding:0 4rem; }
+  .tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:2.5rem; }
+  .tgroup { background:var(--off); border-radius:16px; padding:1.25rem; border:1px solid var(--border); }
+  .tg-ttl { font-size:11px; font-weight:500; letter-spacing:1px; text-transform:uppercase; color:var(--soft); margin-bottom:.75rem; }
+  .tg-list { display:flex; flex-direction:column; gap:4px; }
+  .tg-item { font-size:13px; color:var(--mid); padding:3px 0; }
+
+  /* CONTACT */
+  .contact-bg { background:var(--navy); padding:5rem 0; }
+  .contact-in { max-width:700px; margin:0 auto; padding:0 4rem; text-align:center; }
+  .contact-in .sec-title { color:var(--white); margin-bottom:1rem; }
+  .contact-in p { font-size:16px; color:rgba(255,255,255,.55); font-weight:300; margin-bottom:2.5rem; }
+  .contact-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .cbtn { font-size:14px; font-weight:500; padding:12px 28px; border-radius:28px; transition:all .2s; }
+  .cbtn-light { background:var(--white); color:var(--navy); }
+  .cbtn-light:hover { background:var(--off); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.15); }
+  .cbtn-acc { background:var(--accent); color:var(--navy); }
+  .cbtn-acc:hover { background:#d4b47a; transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.2); }
+
+  /* FOOTER */
+  footer { border-top:1px solid rgba(255,255,255,.08); background:var(--navy); padding:2rem 4rem; }
+  .foot-in { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+  .foot-logo { font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--white); letter-spacing:-.5px; }
+  .foot-logo span { color:var(--accent); }
+  .foot-links { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+  .foot-links a { font-size:13px; color:rgba(255,255,255,.4); transition:color .2s; }
+  .foot-links a:hover { color:var(--white); }
+  .foot-copy { font-size:12px; color:rgba(255,255,255,.25); }
+
+  /* FADE-IN */
+  .fade { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .fade.vis { opacity:1; transform:none; }
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    nav { padding:0 1.5rem; }
+    .nav-links, .nav-cta { display:none; }
+    .ham { display:flex; }
+    .hero { grid-template-columns:1fr; padding:3rem 1.5rem; gap:2.5rem; }
+    .hero h1 { font-size:36px; }
+    .sec { padding:3rem 1.5rem; }
+    .srv-grid { grid-template-columns:1fr; }
+    .exp-in { padding:0 1.5rem; }
+    .exp-grid { grid-template-columns:1fr; }
+    .cert-grid { grid-template-columns:repeat(2,1fr); }
+    .tools-in { padding:0 1.5rem; }
+    .tools-grid { grid-template-columns:repeat(2,1fr); }
+    .skills-bar { padding:1.25rem 1.5rem; }
+    .contact-in { padding:0 1.5rem; }
+    footer { padding:2rem 1.5rem; }
+    .foot-in { flex-direction:column; text-align:center; }
+    .foot-links { justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ravewan<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire me</a>
+  <div class="ham" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#certifications" onclick="closeMenu()">Certifications</a>
+  <a href="#tools" onclick="closeMenu()">Tools</a>
+  <a href="#contact" class="nav-cta" onclick="closeMenu()">Hire me</a>
+</div>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Available for new projects</div>
+      <h1>Online Marketing<br><em>Specialist</em><br>&amp; Strategist</h1>
+      <p>10+ years driving digital growth through SEO, Google Ads, Facebook Advertising, and data-led strategy — with deep expertise in healthcare and multi-market campaigns across Thai, International, and Arabic audiences.</p>
+      <div class="hero-btns">
+        <a href="#experience" class="btn-p">View Experience</a>
+        <a href="#contact" class="btn-o">Get in touch →</a>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="hc-badge">Online Marketing Supervisor</div>
+      <div class="hc-av">RK</div>
+      <div class="hc-name">Ravewan Klangkhong</div>
+      <div class="hc-role">Digital Strategist · Bangkok, Thailand</div>
+      <div class="hc-div"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">10<span>+</span></div><div class="stat-l">Years of experience</div></div>
+        <div class="stat"><div class="stat-n">7<span> yr</span></div><div class="stat-l">Healthcare sector</div></div>
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Markets: TH / INT / AR</div></div>
+        <div class="stat"><div class="stat-n">CDP</div><div class="stat-l">Omni-channel management</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-bar">
+  <div class="skills-in">
+    <span class="sk-lbl">Core skills</span>
+    <span class="pill">Google Ads</span>
+    <span class="pill">Facebook Ads</span>
+    <span class="pill">SEO / SEM</span>
+    <span class="pill">Google Analytics</span>
+    <span class="pill">SEMrush</span>
+    <span class="pill">Ahrefs</span>
+    <span class="pill">CDP Management</span>
+    <span class="pill">Website Management</span>
+    <span class="pill">Social Listening</span>
+    <span class="pill">Omni-Channel</span>
+    <span class="pill">HTML · CSS</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec">
+    <div class="sec-eye fade">What I do</div>
+    <div class="sec-title fade">Services &amp; <em>Expertise</em></div>
+    <div class="srv-grid">
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#e8f0fb">📊</div>
+        <h3>Performance Marketing</h3>
+        <p>Plan, launch, and optimize Google Ads and Facebook campaigns across Thai, international, and Arabic markets with monthly analysis and keyword planning.</p>
+        <div class="srv-tags"><span class="tag">Google Ads</span><span class="tag">Facebook Ads</span><span class="tag">Core / Custom / LAL Audience</span></div>
+      </div>
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#eaf3de">🔍</div>
+        <h3>SEO &amp; Analytics</h3>
+        <p>Keyword research, on-page optimization, and target-page analysis to secure first-page Google rankings with digital customer journey mapping.</p>
+        <div class="srv-tags"><span class="tag">SEO</span><span class="tag">Google Analytics</span><span class="tag">Customer Journey</span></div>
+      </div>
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#faeeda">🖥️</div>
+        <h3>Website Management</h3>
+        <p>Full oversight of content, e-commerce, e-payment, and backend systems. Domain registration and CMS management across OpenCart, Prestashop, and WordPress.</p>
+        <div class="srv-tags"><span class="tag">CMS</span><span class="tag">E-Commerce</span><span class="tag">Domain Management</span></div>
+      </div>
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#fbeaf0">📡</div>
+        <h3>CDP &amp; Omni-Channel</h3>
+        <p>Manage Customer Data Platform projects and coordinate Omni-Channel strategy, bridging online and offline touchpoints for seamless customer experiences.</p>
+        <div class="srv-tags"><span class="tag">CDP</span><span class="tag">Omni-Channel</span><span class="tag">Data Strategy</span></div>
+      </div>
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#e1f5ee">📱</div>
+        <h3>Social Media Strategy</h3>
+        <p>Develop and execute content strategies across Facebook, Instagram, Twitter, and Pinterest. Monitor performance through insights and social listening tools.</p>
+        <div class="srv-tags"><span class="tag">Facebook</span><span class="tag">Instagram</span><span class="tag">Social Listening</span></div>
+      </div>
+      <div class="srv fade">
+        <div class="srv-ico" style="background:#eeedfe">📧</div>
+        <h3>Email &amp; Content Marketing</h3>
+        <p>Design and manage email marketing campaigns with content strategy aligned to broader digital goals and audience segmentation.</p>
+        <div class="srv-tags"><span class="tag">Email Marketing</span><span class="tag">Content Strategy</span><span class="tag">Copywriting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-bg">
+  <div class="exp-in">
+    <div class="sec-eye fade" style="color:var(--accent)">Career</div>
+    <div class="sec-title fade" style="color:white;margin-bottom:0">Work <em>Experience</em></div>
+    <div class="exp-grid">
+      <div class="exp-card fade">
+        <div class="exp-per">7+ Years · Healthcare</div>
+        <div class="exp-ttl">Online Marketing Supervisor</div>
+        <div class="exp-co">Hospital / Healthcare Organization · Bangkok, TH</div>
+        <ul class="exp-ul">
+          <li>Managed all digital channels: Google Ads, Facebook Ads, SEO, and social media</li>
+          <li>Ran campaigns targeting Thai, international, and Arabic patient markets</li>
+          <li>Coordinated Omni-Channel and CDP implementation projects</li>
+          <li>Analyzed GA data and produced monthly/yearly performance reports</li>
+          <li>Managed outsourced agencies and ensured strategic alignment</li>
+        </ul>
+      </div>
+      <div class="exp-card fade">
+        <div class="exp-per">Ongoing · Key Projects</div>
+        <div class="exp-ttl">Digital Customer Journey &amp; SEO</div>
+        <div class="exp-co">Cross-functional Digital Strategy</div>
+        <ul class="exp-ul">
+          <li>Mapped full digital customer journey from awareness to conversion</li>
+          <li>Conducted deep keyword and competitor analysis via SEMrush and Ahrefs</li>
+          <li>Optimized target pages to rank on Google page one</li>
+          <li>Analyzed user behavior by country for market expansion</li>
+        </ul>
+      </div>
+      <div class="exp-card fade">
+        <div class="exp-per">Web · Technical</div>
+        <div class="exp-ttl">Website &amp; E-Commerce Oversight</div>
+        <div class="exp-co">Full-Stack Website Management</div>
+        <ul class="exp-ul">
+          <li>Oversaw content, e-commerce, e-payment, and doctor profile systems</li>
+          <li>Managed backend, domain registration, and CMS platforms</li>
+          <li>Handled HTML/CSS updates and frontend development tasks</li>
+          <li>Coordinated data structure and formatting with technical vendors</li>
+        </ul>
+      </div>
+      <div class="exp-card fade">
+        <div class="exp-per">Advertising · Paid Media</div>
+        <div class="exp-ttl">Multi-Market Campaign Management</div>
+        <div class="exp-co">Google Ads · Facebook Ads</div>
+        <ul class="exp-ul">
+          <li>Built Core, Custom, and Lookalike audiences for Facebook Ads</li>
+          <li>Planned Google Ads landing pages before each campaign launch</li>
+          <li>Delivered monthly/yearly performance reports per product and market</li>
+          <li>Conducted keyword analysis for continual campaign optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec">
+    <div class="sec-eye fade">Credentials</div>
+    <div class="sec-title fade"><em>Certifications</em> &amp; Training</div>
+    <div class="cert-grid">
+      <div class="cert fade"><div class="cert-ico" style="background:#e8f0fb">🎓</div><div class="cert-name">Google Analytics</div><div class="cert-iss">Google</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#e8f0fb">🎓</div><div class="cert-name">Google Ads Search</div><div class="cert-iss">Google</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#e8f0fb">🎓</div><div class="cert-name">Google Ads Display</div><div class="cert-iss">Google</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#fbeaf0">🎓</div><div class="cert-name">Facebook Blueprint</div><div class="cert-iss">Meta</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#eaf3de">🎓</div><div class="cert-name">SEO Fundamentals</div><div class="cert-iss">SEMrush Academy</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#faeeda">🎓</div><div class="cert-name">Digital Marketing</div><div class="cert-iss">Online Course</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#e1f5ee">🎓</div><div class="cert-name">Content Marketing</div><div class="cert-iss">HubSpot Academy</div></div>
+      <div class="cert fade"><div class="cert-ico" style="background:#eeedfe">🎓</div><div class="cert-name">CDP Strategy</div><div class="cert-iss">Industry Certification</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-bg">
+  <div class="tools-in">
+    <div class="sec-eye fade">Tech Stack</div>
+    <div class="sec-title fade">Tools &amp; <em>Technologies</em></div>
+    <div class="tools-grid">
+      <div class="tgroup fade">
+        <div class="tg-ttl">Analytics &amp; SEO</div>
+        <div class="tg-list">
+          <div class="tg-item">Google Analytics</div>
+          <div class="tg-item">Google Search Console</div>
+          <div class="tg-item">SEMrush</div>
+          <div class="tg-item">Ahrefs</div>
+          <div class="tg-item">Google Keyword Planner</div>
+          <div class="tg-item">Google Trends</div>
+        </div>
+      </div>
+      <div class="tgroup fade">
+        <div class="tg-ttl">Advertising</div>
+        <div class="tg-list">
+          <div class="tg-item">Google Ads</div>
+          <div class="tg-item">Facebook Ads Manager</div>
+          <div class="tg-item">Facebook Insight</div>
+          <div class="tg-item">Social Listening Tools</div>
+          <div class="tg-item">Prosoft Email Marketing</div>
+        </div>
+      </div>
+      <div class="tgroup fade">
+        <div class="tg-ttl">Design &amp; Dev</div>
+        <div class="tg-list">
+          <div class="tg-item">Adobe Photoshop</div>
+          <div class="tg-item">Adobe Illustrator</div>
+          <div class="tg-item">Adobe InDesign</div>
+          <div class="tg-item">Adobe Dreamweaver</div>
+          <div class="tg-item">HTML / CSS / JavaScript</div>
+          <div class="tg-item">Visual Studio .NET</div>
+        </div>
+      </div>
+      <div class="tgroup fade">
+        <div class="tg-ttl">CMS &amp; Platforms</div>
+        <div class="tg-list">
+          <div class="tg-item">WordPress</div>
+          <div class="tg-item">OpenCart</div>
+          <div class="tg-item">PrestaShop</div>
+          <div class="tg-item">Blogger</div>
+          <div class="tg-item">Microsoft Office</div>
+          <div class="tg-item">SQL / MySQL / Oracle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="contact-in">
+    <div class="sec-eye" style="color:var(--accent)">Let's work together</div>
+    <div class="sec-title">Ready to grow<br><em>your business?</em></div>
+    <p>Whether you need a full digital marketing strategy, campaign management, or SEO consulting — I'm here to help.</p>
+    <div class="contact-btns">
+      <a href="mailto:ravewan@example.com" class="cbtn cbtn-light">Send an email</a>
+      <a href="https://ravewan-onlinemarketer.weebly.com/resume-en.html" class="cbtn cbtn-acc" target="_blank">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">Ravewan<span>.</span></div>
+    <ul class="foot-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="foot-copy">© 2025 Ravewan Klangkhong</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu(){
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  // Scroll fade-in
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+  // Stagger children in grids
+  document.querySelectorAll('.srv-grid, .exp-grid, .cert-grid, .tools-grid').forEach(grid=>{
+    grid.querySelectorAll(':scope > *').forEach((child,i)=>{
+      child.style.transitionDelay = (i*0.07)+'s';
+    });
+  });
+</script>
+</body>
+</html>
